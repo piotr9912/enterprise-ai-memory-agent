@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Recall · Operations memory</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <header>
+    <div class="wrap bar">
+      <strong
+        ><svg
+          width="35"
+          height="35"
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="#adabff"
+          stroke-width="3"
+        >
+          <circle cx="13" cy="18" r="10" />
+          <circle cx="23" cy="18" r="10" /></svg
+        >Recall</strong
+      >
+      <span class="brand">Operations memory</span><span class="space"></span
+      ><span id="engine"></span><span class="badge">Sandbox</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar title">
+      <div>
+        <small>OPERATIONS DESK</small>
+        <h1>Case assistant</h1>
+      </div>
+      <span class="space"></span
+      ><label>Client workspace<select id="client"></select></label>
+    </div>
+    <div id="error" role="alert"></div>
+    <div class="grid">
+      <section>
+        <article class="ask">
+          <div class="bar">
+            <h2>Ask Recall</h2>
+            <span class="space"></span><span id="mode"></span>
+          </div>
+          <form id="query">
+            <textarea id="q" aria-label="Question" maxlength="500" required>
+What should I do if settlement instructions are missing (SSI)?</textarea>
+            <div id="examples"></div>
+            <div class="bar bottom">
+              <span>English or Polish · One topic at a time</span
+              ><span class="space"></span
+              ><button class="primary" id="run">Find guidance &nbsp; →</button>
+            </div>
+          </form>
+        </article>
+        <article id="result" aria-live="polite"></article>
+      </section>
+      <article class="side">
+        <div class="bar">
+          <h2>Long-term memory</h2>
+          <span class="space"></span><button id="new">+ Add note</button>
+        </div>
+        <nav>
+          <button id="notes" class="selected">Notes</button
+          ><button id="history">Activity</button><span class="space"></span
+          ><button id="refresh" title="Reload workspace">↻ Refresh</button>
+        </nav>
+        <div id="list"></div>
+      </article>
+    </div>
+    <footer>
+      Fictional client data · For demonstration only · No trades or payments are
+      executed.
+    </footer>
+  </main>
+  <dialog id="modal">
+    <form id="proposal">
+      <h2>Propose a memory</h2>
+      <p id="context"></p>
+      <label>Topic<select id="topic"></select></label>
+      <label
+        >Guidance<textarea
+          id="body"
+          required
+          maxlength="600"
+          placeholder="Enter a fictional procedure…"
+        ></textarea>
+      </label>
+      <label
+        >Source reference<input
+          id="source"
+          required
+          maxlength="64"
+          placeholder="OPS-204"
+      /></label>
+      <label
+        >Days until expiry<input
+          id="days"
+          type="number"
+          min="1"
+          max="365"
+          value="90"
+          required
+      /></label>
+      <div class="bar">
+        <button type="button" id="cancel">Cancel</button
+        ><span class="space"></span
+        ><button class="primary">Submit for review</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</html>
